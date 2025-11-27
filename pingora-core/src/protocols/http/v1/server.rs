@@ -831,6 +831,12 @@ impl HttpSession {
         }
     }
 
+    pub fn enable_retry_buffering_with_capacity(&mut self, capacity: usize) {
+        if self.retry_buffer.is_none() {
+            self.retry_buffer = Some(FixedBuffer::new(capacity))
+        }
+    }
+
     pub fn get_retry_buffer(&self) -> Option<Bytes> {
         self.retry_buffer.as_ref().and_then(|b| {
             if b.is_truncated() {
